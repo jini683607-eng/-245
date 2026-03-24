@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정부24 Pass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="splash-screen" id="splashScreen">
+      <div class="splash-logo-wrap">
+        <div class="logo-dot big"></div>
+        <div class="splash-title">정부24</div>
+        <div class="splash-sub">정부24 모바일 서비스</div>
+      </div>
+    </div>
+
+    <div class="loading-screen hidden" id="loadingScreen">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <div class="loading-text">불러오는 중...</div>
+      </div>
+    </div>
+
+    <div class="login-screen" id="loginScreen">
+      <div class="login-brand">
+        <span>Civic24</span>
+        <div class="logo-dot"></div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-title">로그인</div>
+        <div class="login-sub">
+          정부24 앱입니다.<br />
+          아래 계정으로 바로 들어갈 수 있습니다.
+        </div>
+
+        <div class="field-label">아이디</div>
+        <input type="text" class="input-box" id="loginId" placeholder="아이디 입력" value="hypark62" />
+
+        <div class="field-label">비밀번호</div>
+        <input type="password" class="input-box" id="loginPw" placeholder="비밀번호 입력" value="hjh48973364@" />
+
+        <div class="login-error" id="loginError">아이디 또는 비밀번호가 올바르지 않아.</div>
+
+        <button class="login-btn pressable" id="loginBtn">로그인</button>
+
+        <div class="demo-account">
+          정부24<br />
+          아이디: <b>hypark62</b><br />
+          비밀번호: <b>hjh48973364@</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="brand-text">정부24</span>
+        <div class="logo-dot"></div>
+        <span class="brand-sub">주민등록증 모바일 확인서비스</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-bell pressable" id="noticeBtn" title="공지">
+          🔔
+          <span class="badge" id="noticeBadge">3</span>
+        </button>
+
+        <div class="menu-btn" id="menuBtn" title="메뉴">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell" id="appShell">
+      <div class="screen-container">
+        <div class="screen home-screen active" id="homeScreen">
+          <div class="top-banner-slider">
+            <div class="slide active">
+              <div class="banner">
+                스마트 모바일 확인서비스
+                <div class="banner-sub">QR 확인, 정보 조회, 설정을 한곳에서 관리하는 데모 앱</div>
+              </div>
+            </div>
+            <div class="slide">
+              <div class="banner alt">
+                새로운 기능 안내
+                <div class="banner-sub">다크모드, 자동 로그인, 최근 사용기록 기능이 추가됐어</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <span>서비스를 검색하세요</span>
+            <div class="search-icon">⌕</div>
+          </div>
+
+          <div class="section-title">자주 찾는 서비스</div>
+          <div class="service-grid">
+            <button class="service-card pressable quick-link" data-target="qrScreen">QR 인증</button>
+            <button class="service-card pressable quick-link" data-target="profileScreen">내 정보</button>
+            <button class="service-card pressable quick-link" data-target="noticeScreen">공지사항</button>
+            <button class="service-card pressable quick-link" data-target="settingsScreen">설정</button>
+          </div>
+
+          <div class="section-title">알림 카드</div>
+          <div class="notice-card">
+            <div class="notice-card-title">오늘의 안내</div>
+            <div class="notice-card-text">QR 갱신 주기는 30초이며 자동으로 새로 갱신돼.</div>
+          </div>
+
+          <div class="section-title">빠른 메뉴</div>
+          <div class="mini-cards">
+            <div class="mini-card">내 문서함</div>
+            <div class="mini-card">혜택 알림</div>
+            <div class="mini-card">서비스 안내</div>
+            <div class="mini-card">고객센터</div>
+          </div>
+        </div>
+
+        <div class="screen qr-screen" id="qrScreen">
+          <div class="card identity-card">
+            <div class="hero">
+              <div class="profile-wrap">
+                <img src="my.png" alt="프로필 이미지" class="profile" id="profilePreviewMain" />
+              </div>
+
+              <div class="qr-area">
+                <div class="qr-box">
+                  <img id="qrImg" alt="QR 코드" />
+                </div>
+              </div>
+            </div>
+
+            <div class="user-name" id="displayNameMain">정부24 사용자</div>
+            <div class="user-sub">2007-04-25</div>
+
+            <div class="timer-row">
+              <span>남은 시간</span>
+              <strong id="timeText">30초</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="guide">
+              QR코드를 리더기에 스캔하세요
+              <span class="issued-at" id="issuedAt">-</span>
+              <span class="live-time" id="liveClock">-</span>
+            </div>
+
+            <button class="detail-btn pressable" id="detailBtn">상세정보 표시</button>
+          </div>
+
+          <div class="demo-ribbon"></div>
+        </div>
+
+        <div class="screen profile-screen" id="profileScreen">
+          <div class="section-title">내 정보</div>
+
+          <div class="card profile-card">
+            <div class="profile-top">
+              <img src="my.png" alt="프로필" class="profile-thumb" id="profilePreviewInfo" />
+              <div>
+                <div class="profile-name" id="displayNameInfo">정부24 사용자</div>
+                <div class="profile-id">사용자 번호: 정부24-070425</div>
+                <div class="profile-state">상태: 정상</div>
+              </div>
+            </div>
+
+            <div class="field-label">이름 수정</div>
+            <input type="text" class="input-box" id="profileNameInput" placeholder="이름 입력" />
+
+            <div class="field-label">사진 파일명</div>
+            <input type="text" class="input-box" id="profileImageInput" placeholder="예: my.png" />
+
+            <div class="field-label">생년월일</div>
+            <input type="text" class="input-box" id="profileBirthInput" placeholder="예: 2009-01-01" />
+
+            <div class="field-label">식별번호(마스킹)</div>
+            <input type="text" class="input-box" id="profileMaskedIdInput" placeholder="예: 090101-1******" />
+
+            <button class="save-btn pressable" id="saveProfileBtn">내 정보 저장</button>
+          </div>
+
+          <div class="section-title">최근 사용기록</div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="screen settings-screen" id="settingsScreen">
+          <div class="section-title">설정</div>
+
+          <div class="card settings-card">
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">자동 로그인</div>
+                <div class="setting-sub">앱 재실행 시 로그인 유지</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autoLoginToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">다크모드</div>
+                <div class="setting-sub">어두운 테마 사용</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="darkModeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">알림 표시</div>
+                <div class="setting-sub">홈 알림 카드와 배지 사용</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="noticeToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen notice-screen" id="noticeScreen">
+          <div class="section-title">공지사항</div>
+
+          <div class="notice-list">
+            <div class="notice-item">
+              <div class="notice-item-title">[안내] 정부24 앱 UI 업데이트</div>
+              <div class="notice-item-date">2026-03-23</div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-item-title">[점검] QR 자동 갱신 기능 개선</div>
+              <div class="notice-item-date">2026-03-22</div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-item-title">[추가] 다크모드와 사용기록 기능 적용</div>
+              <div class="notice-item-date">2026-03-21</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen help-screen" id="helpScreen">
+          <div class="section-title">도움말</div>
+
+          <div class="card help-card">
+            <div class="help-q">Q. QR은 언제 바뀌어?</div>
+            <div class="help-a">A. 30초마다 자동으로 바뀌어.</div>
+
+            <div class="help-q">Q. 이름은 어디서 바꿔?</div>
+            <div class="help-a">A. 내 정보 화면에서 이름과 사진 파일명, 생년월일, 마스킹 식별번호를 바꿀 수 있어.</div>
+
+            <div class="help-q">Q. 한재민은 신이야?</div>
+            <div class="help-a">A. 응. 완전 신이지</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-item active pressable" data-screen="homeScreen">홈</button>
+        <button class="nav-item pressable" data-screen="qrScreen">QR</button>
+        <button class="nav-item pressable" data-screen="profileScreen">내 정보</button>
+        <button class="nav-item pressable" data-screen="settingsScreen">설정</button>
+        <button class="nav-item pressable" data-screen="noticeScreen">공지</button>
+        <button class="nav-item pressable" data-screen="helpScreen">도움말</button>
+      </div>
+
+      <div class="bottom-warning">
+        <span>이 화면은 정부24 UI입니다.</span>
+        <button class="logout-btn pressable" id="logoutBtn">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="popup" id="popup">
+      <div class="popup-card">
+        <div class="popup-title">상세정보</div>
+
+        <div class="info-grid">
+          <div class="label">이름</div>
+          <div class="value" id="detailName">정부24 사용자</div>
+
+          <div class="label">생년월일</div>
+          <div class="value" id="detailBirth">2007-04-25</div>
+
+          <div class="label">주민등록번호</div>
+          <div class="value" id="detailMaskedId">070425-3******</div>
+
+          <div class="label">상태</div>
+          <div class="value">유효</div>
+
+          <div class="label">발급 시각</div>
+          <div class="value" id="detailTime">-</div>
+
+          <div class="label">남은 시간</div>
+          <div class="value" id="detailRemain">30초</div>
+
+          <div class="label">구분</div>
+          <div class="value">정부24 Pass</div>
+        </div>
+
+        <button class="close-btn pressable" id="closeBtn">닫기</button>
+      </div>
+    </div>
+
+    <div class="menu-dim" id="menuDim"></div>
+    <aside class="side-menu" id="sideMenu">
+      <div class="side-title">전체 메뉴</div>
+      <div class="menu-list">
+        <button class="menu-link pressable side-link" data-target="homeScreen">홈</button>
+        <button class="menu-link pressable side-link" data-target="qrScreen">모바일 확인서비스</button>
+        <button class="menu-link pressable side-link" data-target="profileScreen">내 정보</button>
+        <button class="menu-link pressable side-link" data-target="settingsScreen">설정</button>
+        <button class="menu-link pressable side-link" data-target="noticeScreen">공지사항</button>
+        <button class="menu-link pressable side-link" data-target="helpScreen">도움말</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
